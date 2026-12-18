@@ -20,7 +20,8 @@ A university department needs a lightweight local tool to coordinate time-based 
 | FR-04 | Must | Borrower can create a reservation request on an existing available resource. | Valid request becomes PENDING; conflicting approved reservation, unknown resource, invalid interval or wrong role is rejected. Overlapping PENDING requests may coexist awaiting a decision. |
 | FR-05 | Must | Coordinator can approve or reject a future PENDING request. | APPROVED only if no approved overlap; REJECTED otherwise by explicit reject action; conflicts and invalid states do not modify data. Approval check and write are atomic. |
 | FR-06 | Must | Borrower can cancel their own future PENDING or APPROVED reservation. | Cancellation sets CANCELLED; terminal, started, unknown or other-owner reservations cannot be cancelled. Approved cancellation releases availability. |
-| FR-07 | Must | Both roles can list reservations, scoped to their rights. | Borrower sees only own rows; coordinator sees all; status, resource and start/end are visible. |
+| FR-07 | Must | Both roles can list reservations, scoped to their rights. | Borrower sees only own rows; coordinator sees all; status, resource, start/end and decision note (if any) are visible. |
+| FR-08 | Must | Rejection must record a nonblank reason of 1–200 characters after trimming (CR-01). | Reject with 1 or 200 characters succeeds; empty, whitespace-only or 201 characters fails; note persists and is visible. Approve does not accept a note. |
 | FR-09 | Should | Track checkout, return and damage. | Specified extension: record actual issue/return and damage evidence; not implemented. |
 | FR-10 | Could | Offer automated waitlist and email reminders. | Specified extension: waitlist notification after availability changes; not implemented. |
 | FR-11 | Won't | Handle fines, payments, university SSO or a public web deployment in this release. | Explicitly outside prototype scope. |
@@ -31,7 +32,7 @@ A university department needs a lightweight local tool to coordinate time-based 
 | NFR-01 | Must | Availability query under 1 second for 500 resources and 1,000 synthetic approved reservations on the test machine; measure elapsed time after fixture creation. |
 | NFR-02 | Must | Store no plaintext passwords: unique random 16-byte salt and PBKDF2-HMAC-SHA256 (600,000 iterations, 32-byte digest); verify correct/incorrect credentials and two different salts. |
 | NFR-03 | Must | Integrity: when two coordinators approve overlapping pending requests concurrently, exactly one approval succeeds; the other fails without state change. |
-| NFR-04 | Must | Persistence: a saved resource, reservation, status survives closing/reopening the SQLite database. |
+| NFR-04 | Must | Persistence: a saved resource, reservation, status and rejection note survive closing/reopening the SQLite database. |
 | NFR-05 | Must | Usability: normal validation or permission failures produce a readable ERROR line and nonzero exit (2) with no traceback; successful commands exit 0. |
 | NFR-06 | Must | Privacy: borrower list returns zero other-borrower rows and borrower cannot cancel another owner's reservation; no personal details beyond account names. |
 

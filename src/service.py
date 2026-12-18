@@ -84,10 +84,15 @@ class ReservationService:
                 raise RuleError('Resource already booked for this interval')
             return c.execute("""INSERT INTO reservations(resource_id,borrower_id,start_utc,end_utc,status)
                                 VALUES (?,?,?,?,'PENDING')""",(rid,actor.id,start,end)).lastrowid
-    def review(self,actor,bid,decision):
+    def review(self,actor,bid,decision,reason=None):
         require_role(actor,'COORDINATOR')
         if decision not in ('approve','reject'):
             raise RuleError('Decision must be approve or reject')
+        note=reason.strip() if reason is not None else None
+        if decision=='reject' and (not note or len(note)>200):
+            raise RuleError('Rejection reason must have 1-200 characters')
+        if decision=='approve' and reason is not None:
+            raise RuleError('Approval does not accept a reason')
         with self.db.session(write=True) as c:
             b=self._booking(c,bid)
             if b['status']!='PENDING' or parse_time(b['start_utc'])<=self.clock():
@@ -95,7 +100,7 @@ class ReservationService:
             status='APPROVED' if decision=='approve' else 'REJECTED'
             if status=='APPROVED' and self._conflict(c,b['resource_id'],b['start_utc'],b['end_utc']):
                 raise RuleError('Approval conflict: resource already booked')
-            c.execute('UPDATE reservations SET status=? WHERE id=?',(status,bid))
+            c.execute('UPDATE reservations SET status=?,decision_note=? WHERE id=?',(status,note,bid))
             return status
     def cancel(self,actor,bid):
         require_role(actor,'BORROWER')
@@ -108,7 +113,7 @@ class ReservationService:
             c.execute("UPDATE reservations SET status='CANCELLED' WHERE id=?",(bid,))
             return 'CANCELLED'
     def list_reservations(self,actor):
-        sql="""SELECT b.id,r.name AS resource,u.username AS borrower,b.start_utc,b.end_utc,b.status
+        sql="""SELECT b.id,r.name AS resource,u.username AS borrower,b.start_utc,b.end_utc,b.status,b.decision_note
                FROM reservations b JOIN resources r ON r.id=b.resource_id JOIN users u ON u.id=b.borrower_id"""
         params=()
         if actor.role=='BORROWER':

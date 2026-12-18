@@ -23,7 +23,7 @@ def parser():
         q=sub.add_parser(action)
         if action=='request':q.add_argument('resource_id',type=int)
         q.add_argument('start');q.add_argument('end')
-    q=sub.add_parser('review');q.add_argument('reservation_id',type=int);q.add_argument('decision',choices=['approve','reject'])
+    q=sub.add_parser('review');q.add_argument('reservation_id',type=int);q.add_argument('decision',choices=['approve','reject']);q.add_argument('--reason')
     q=sub.add_parser('cancel');q.add_argument('reservation_id',type=int)
     sub.add_parser('list')
     return p
@@ -41,12 +41,13 @@ def main(argv=None):
         if not args.user:raise RuleError('Provide --user before the command')
         password=os.environ.get('CRRS_PASSWORD')
         if password is None:password=getpass.getpass('Password: ')
+        db.initialize() # Applies additive CR-01 migration to older demo DBs.
         service=ReservationService(db)
         actor=service.authenticate(args.user,password)
         if args.action=='add-resource': result={'resource_id':service.add_resource(actor,args.name,args.kind)}
         elif args.action=='available': result=service.available(actor,args.start,args.end)
         elif args.action=='request':result={'reservation_id':service.request(actor,args.resource_id,args.start,args.end),'status':'PENDING'}
-        elif args.action=='review':result={'status':service.review(actor,args.reservation_id,args.decision)}
+        elif args.action=='review':result={'status':service.review(actor,args.reservation_id,args.decision,args.reason)}
         elif args.action=='cancel':result={'status':service.cancel(actor,args.reservation_id)}
         else:result=service.list_reservations(actor)
         print(json.dumps(result,indent=2))
