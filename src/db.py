@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS reservations (
   borrower_id INTEGER NOT NULL REFERENCES users(id),
   start_utc TEXT NOT NULL, end_utc TEXT NOT NULL,
   status TEXT NOT NULL CHECK(status IN ('PENDING','APPROVED','REJECTED','CANCELLED')),
+  decision_note TEXT CHECK(decision_note IS NULL OR length(decision_note) BETWEEN 1 AND 200),
   CHECK(start_utc < end_utc)
 );
 CREATE INDEX IF NOT EXISTS ix_reservation_conflict ON reservations(resource_id,status,start_utc,end_utc);
@@ -47,6 +48,10 @@ class Database:
     def initialize(self):
         with self.session() as c:
             c.executescript(SCHEMA)
+            # Additive migration for databases created before CR-01.
+            columns={r[1] for r in c.execute("PRAGMA table_info(reservations)")}
+            if "decision_note" not in columns:
+                c.execute("ALTER TABLE reservations ADD COLUMN decision_note TEXT CHECK(decision_note IS NULL OR length(decision_note) BETWEEN 1 AND 200)")
     @contextmanager
     def session(self, *, write=False):
         c = self.connect()
