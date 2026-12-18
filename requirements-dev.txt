@@ -1,0 +1,5 @@
+coverage==7.13.3
+matplotlib>=3.7
+reportlab>=4.0
+Pillow>=10
+pypdf>=5

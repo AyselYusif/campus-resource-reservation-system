@@ -1,0 +1,40 @@
+Actual CLI demonstration in a fresh isolated database (synthetic accounts):
+Demo initialized (coordinator, student, staff); see README for demonstration passwords.
+$ borrower searches availability
+[
+  {
+    "id": 1,
+    "name": "Room A101",
+    "kind": "ROOM"
+  },
+  {
+    "id": 2,
+    "name": "Laptop 01",
+    "kind": "EQUIPMENT"
+  }
+]
+$ borrower submits request
+{
+  "reservation_id": 1,
+  "status": "PENDING"
+}
+$ coordinator approves
+{
+  "status": "APPROVED"
+}
+$ borrower lists bookings
+[
+  {
+    "id": 1,
+    "resource": "Room A101",
+    "borrower": "student",
+    "start_utc": "2030-05-20T09:00Z",
+    "end_utc": "2030-05-20T10:00Z",
+    "status": "APPROVED",
+    "decision_note": null
+  }
+]
+$ borrower cancels
+{
+  "status": "CANCELLED"
+}
