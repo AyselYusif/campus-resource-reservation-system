@@ -1,0 +1,3 @@
+usage: cli.py add-resource [-h] name {ROOM,EQUIPMENT}
+cli.py add-resource: error: argument kind: invalid choice: 'INVALID' (choose from ROOM, EQUIPMENT)
+exit=2

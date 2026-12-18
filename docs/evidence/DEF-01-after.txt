@@ -1,0 +1,2 @@
+ERROR: argument kind: invalid choice: 'INVALID' (choose from ROOM, EQUIPMENT)
+exit=2
