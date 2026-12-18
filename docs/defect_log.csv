@@ -1,0 +1,2 @@
+ID,severity,description,how_found,fix,verification,status
+DEF-01,Low,"CLI parser invalid-choice output used lowercase error: rather than required ERROR: prefix","Manual invocation python -m src.cli add-resource x INVALID","Custom FriendlyParser.error standardizes prefix and exit code","T23; before and after logs",Closed

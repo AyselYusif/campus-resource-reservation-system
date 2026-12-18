@@ -1,0 +1,35 @@
+test_T01_duration_boundaries (test_system.ReservationTests.test_T01_duration_boundaries) ... ok
+test_T02_invalid_time_formats (test_system.ReservationTests.test_T02_invalid_time_formats) ... ok
+test_T03_duration_invalid_partitions (test_system.ReservationTests.test_T03_duration_invalid_partitions) ... ok
+test_T04_start_not_future (test_system.ReservationTests.test_T04_start_not_future) ... ok
+test_T05_authentication (test_system.ReservationTests.test_T05_authentication) ... ok
+test_T06_password_storage (test_system.ReservationTests.test_T06_password_storage) ... ok
+test_T07_role_permissions (test_system.ReservationTests.test_T07_role_permissions) ... ok
+test_T08_resource_creation_uniqueness (test_system.ReservationTests.test_T08_resource_creation_uniqueness) ... ok
+test_T09_invalid_resource_fields (test_system.ReservationTests.test_T09_invalid_resource_fields) ... ok
+test_T10_available_approved_and_touching (test_system.ReservationTests.test_T10_available_approved_and_touching) ... ok
+test_T11_request_invalid_or_conflicting (test_system.ReservationTests.test_T11_request_invalid_or_conflicting) ... ok
+test_T12_pending_conflict_approval (test_system.ReservationTests.test_T12_pending_conflict_approval) ... ok
+test_T13_review_terminal_and_invalid_decision (test_system.ReservationTests.test_T13_review_terminal_and_invalid_decision) ... ok
+test_T14_rejection_state (test_system.ReservationTests.test_T14_rejection_state) ... ok
+test_T15_cancel_and_release (test_system.ReservationTests.test_T15_cancel_and_release) ... ok
+test_T16_owner_privacy (test_system.ReservationTests.test_T16_owner_privacy) ... ok
+test_T17_started_reservation (test_system.ReservationTests.test_T17_started_reservation) ... ok
+test_T18_persistence (test_system.ReservationTests.test_T18_persistence) ... ok
+test_T19_concurrent_approval (test_system.ReservationTests.test_T19_concurrent_approval) ... ok
+test_T20_availability_performance (test_system.ReservationTests.test_T20_availability_performance) ... ok
+test_T21_cli_success_and_idempotent_demo (test_system.ReservationTests.test_T21_cli_success_and_idempotent_demo) ... ok
+test_T22_cli_expected_errors (test_system.ReservationTests.test_T22_cli_expected_errors) ... ok
+test_T23_parser_error_format (test_system.ReservationTests.test_T23_parser_error_format) ... ok
+test_T24_missing_reservation (test_system.ReservationTests.test_T24_missing_reservation) ... ok
+test_T25_rejection_reason_boundaries (test_system.ReservationTests.test_T25_rejection_reason_boundaries) ... ok
+test_T26_approve_rejects_note (test_system.ReservationTests.test_T26_approve_rejects_note) ... ok
+test_T27_legacy_schema_migration (test_system.ReservationTests.test_T27_legacy_schema_migration) ... ok
+test_T28_foreign_key_integrity (test_system.ReservationTests.test_T28_foreign_key_integrity) ... ok
+test_T29_cli_end_to_end (test_system.ReservationTests.test_T29_cli_end_to_end) ... ok
+test_T30_cli_review_rejection (test_system.ReservationTests.test_T30_cli_review_rejection) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 2.236s
+
+OK

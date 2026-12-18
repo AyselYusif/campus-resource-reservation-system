@@ -1,0 +1,31 @@
+ID,Requirements,Level / technique,Input / condition,Expected,Actual,Status
+T01,FR-03 FR-04,Unit / BVA,Duration 30 and 480 minutes,Both intervals accepted,Both intervals accepted (assertions verified),PASS
+T02,FR-03 FR-04,Unit / EP,"Noncanonical, malformed, impossible dates",RuleError; no accepted time,RuleError; no accepted time (assertions verified),PASS
+T03,FR-03 FR-04,Unit / BVA,"29, 481, zero and negative minutes",RuleError for each,RuleError for each (assertions verified),PASS
+T04,FR-03 FR-04,Unit / BVA,Start now or one minute in past,Reject both,Reject both (assertions verified),PASS
+T05,FR-01 NFR-02,Integration / EP,"Valid student, wrong password, unknown account",Principal only on valid credentials; generic error otherwise,Principal only on valid credentials; generic error otherwise (assertions verified),PASS
+T06,NFR-02,Integration / EP,Three demo account rows; same inputs hashed twice,"Distinct 16-byte salts, 32-byte digest, no plaintext; 600000 iterations","Distinct 16-byte salts, 32-byte digest, no plaintext; 600000 iterations (assertions verified)",PASS
+T07,FR-01 FR-02 FR-04 FR-05 FR-06,Integration / decision table,Borrower admin actions; coordinator request/cancel,All wrong roles denied,All wrong roles denied (assertions verified),PASS
+T08,FR-02,Integration / EP,Trimmed Projector then duplicate lowercase,Insert once; duplicate rejected,Insert once; duplicate rejected (assertions verified),PASS
+T09,FR-02,Integration / BVA,"Blank, 81 chars, invalid type; 1 and 80 chars",Reject invalid; accept both valid boundaries,Reject invalid; accept both valid boundaries (assertions verified),PASS
+T10,FR-03 FR-05,Integration / BVA,Approved 09–10; search same and touching slots,"Same blocked, touching available","Same blocked, touching available (assertions verified)",PASS
+T11,FR-04,Integration / EP,"Unknown id, zero length, existing approved conflict",All rejected; no invalid pending record,All rejected; no invalid pending record (assertions verified),PASS
+T12,FR-03 FR-04 FR-05 NFR-03,Integration / decision table,Two pending overlaps; approve both,"First approved; second conflict, stays pending","First approved; second conflict, stays pending (assertions verified)",PASS
+T13,FR-05 FR-08,Integration / state,Invalid decision; approve; re-review terminal state,Invalid blocked; approval succeeds; repeat blocked,Invalid blocked; approval succeeds; repeat blocked (assertions verified),PASS
+T14,FR-05 FR-06 FR-08,Integration / state,Reject with valid reason; attempt cancel rejected,REJECTED with trimmed note; cancel denied,REJECTED with trimmed note; cancel denied (assertions verified),PASS
+T15,FR-03 FR-06,Integration / state,Cancel own pending and approved; cancel again,Both cancelled; availability freed; repeat denied,Both cancelled; availability freed; repeat denied (assertions verified),PASS
+T16,FR-06 FR-07 NFR-06,Integration / decision table,"Two owners, own list vs coordinator list; other-owner cancel","Own-only rows, coordinator sees 2, wrong-owner denied","Own-only rows, coordinator sees 2, wrong-owner denied (assertions verified)",PASS
+T17,FR-05 FR-06,Integration / BVA,Clock reaches exact start time,Review and cancellation denied,Review and cancellation denied (assertions verified),PASS
+T18,FR-02 FR-07 FR-08 NFR-04,Integration / use case,Create resource; reject; reopen DB,"Resource, status and decision note persisted","Resource, status and decision note persisted (assertions verified)",PASS
+T19,FR-05 NFR-03,Integration / concurrency,Two threads/transactions approve overlaps,One approved; other RuleError; PENDING preserved,One approved; other RuleError; PENDING preserved (assertions verified),PASS
+T20,FR-03 NFR-01,Integration / benchmark,"500 resources, 1000 approved rows",500 free at next interval; query <1 sec,500 free at next interval; query <1 sec (assertions verified),PASS
+T21,FR-01 FR-02 NFR-05,System / use case,CLI init existing DB; add resource,"Exit 0, no overwrite, returned id","Exit 0, no overwrite, returned id (assertions verified)",PASS
+T22,FR-01 NFR-05,System / EP,Wrong credential; missing user/DB,"Exit 2, ERROR, no traceback","Exit 2, ERROR, no traceback (assertions verified)",PASS
+T23,NFR-05 FR-02,System / EP,Invalid CLI resource kind,"Exit 2, ERROR, no traceback (DEF-01 regression)","Exit 2, ERROR, no traceback (DEF-01 regression) (assertions verified)",PASS
+T24,FR-05 FR-06,Integration / EP,Review/cancel nonexistent booking,Both rejected,Both rejected (assertions verified),PASS
+T25,FR-08,Integration / BVA,"None, empty, whitespace, 201 chars; 1 and 200",Invalid leaves pending; valid rejected with note,Invalid leaves pending; valid rejected with note (assertions verified),PASS
+T26,FR-05 FR-08,Integration / decision table,Approve with supplied note,"Error, pending unchanged","Error, pending unchanged (assertions verified)",PASS
+T27,FR-08 NFR-04,Integration / migration,"Legacy schema and rejected row, initialize",Status preserved; added nullable column,Status preserved; added nullable column (assertions verified),PASS
+T28,NFR-03 NFR-04,Integration / integrity,Insert reservation with nonexistent resource,Foreign key violation; rollback,Foreign key violation; rollback (assertions verified),PASS
+T29,FR-01 FR-03 FR-04 FR-05 FR-06 FR-07 NFR-05,System / use case,"Actual subprocess available, request, approve, list, cancel","Free result, pending id, approved list, cancelled","Free result, pending id, approved list, cancelled (assertions verified)",PASS
+T30,FR-05 FR-07 FR-08 NFR-05,System / use case,Authenticated CLI rejects with reason,"Exit 0, REJECTED persisted","Exit 0, REJECTED persisted (assertions verified)",PASS

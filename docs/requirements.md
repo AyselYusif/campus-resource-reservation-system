@@ -31,7 +31,7 @@ A university department needs a lightweight local tool to coordinate time-based 
 |---|---|---|
 | NFR-01 | Must | Availability query under 1 second for 500 resources and 1,000 synthetic approved reservations on the test machine; measure elapsed time after fixture creation. |
 | NFR-02 | Must | Store no plaintext passwords: unique random 16-byte salt and PBKDF2-HMAC-SHA256 (600,000 iterations, 32-byte digest); verify correct/incorrect credentials and two different salts. |
-| NFR-03 | Must | Integrity: when two coordinators approve overlapping pending requests concurrently, exactly one approval succeeds; the other fails without state change. |
+| NFR-03 | Must | Integrity: when two concurrent coordinator sessions approve overlapping pending requests concurrently, exactly one approval succeeds; the other fails without state change. |
 | NFR-04 | Must | Persistence: a saved resource, reservation, status and rejection note survive closing/reopening the SQLite database. |
 | NFR-05 | Must | Usability: normal validation or permission failures produce a readable ERROR line and nonzero exit (2) with no traceback; successful commands exit 0. |
 | NFR-06 | Must | Privacy: borrower list returns zero other-borrower rows and borrower cannot cancel another owner's reservation; no personal details beyond account names. |

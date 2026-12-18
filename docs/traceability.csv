@@ -1,0 +1,18 @@
+Requirement,Priority,Use cases,Diagram IDs,Design / class,Code module,Test cases,Coverage status
+FR-01,Must,UC-01,M01/M06/M08,"Principal, ReservationService.authenticate, CLI",src/service.py; src/db.py; src/cli.py,T05 T07 T21 T22 T29,Tested (pass)
+FR-02,Must,UC-02,M01/M02/M05/M06/M09,"Resource record, ReservationService.add_resource",src/service.py; src/db.py; src/cli.py,T07 T08 T09 T18 T21 T23,Tested (pass)
+FR-03,Must,UC-03,M01/M05/M06/M10,"ReservationService.available, validate_slot",src/service.py; src/cli.py,T01 T02 T03 T04 T10 T12 T15 T20 T29,Tested (pass)
+FR-04,Must,UC-04,M01/M02/M03/M05/M11,"Reservation record, ReservationService.request",src/service.py; src/db.py; src/cli.py,T01 T02 T03 T04 T07 T11 T12 T29,Tested (pass)
+FR-05,Must,UC-05,M01/M03/M05/M06/M12,"ReservationService.review, Database.session",src/service.py; src/db.py; src/cli.py,T07 T10 T12 T13 T14 T17 T19 T24 T26 T29 T30,Tested (pass)
+FR-06,Must,UC-06,M01/M03/M06/M13,ReservationService.cancel,src/service.py; src/cli.py,T07 T14 T15 T16 T17 T24 T29,Tested (pass)
+FR-07,Must,UC-07,M01/M05/M06/M14,ReservationService.list_reservations,src/service.py; src/cli.py,T16 T18 T29 T30,Tested (pass)
+FR-08,Must,"UC-05, UC-07",M03/M05/M06/M12/M14,"Reservation.decision_note, review, list_reservations",src/service.py; src/db.py; src/cli.py,T13 T14 T18 T25 T26 T27 T30,Tested (pass)
+FR-09,Should,Extension: asset handling,Not planned in core,Not implemented,—,—,Deferred / out of scope
+FR-10,Could,Extension: reminders,Not planned in core,Not implemented,—,—,Deferred / out of scope
+FR-11,Won't,Outside scope,Not planned in core,Not implemented,—,—,Deferred / out of scope
+NFR-01,Must,UC-03,M05/M07/M10,"ReservationService.available, conflict index",src/service.py; src/db.py,T20,Tested (pass)
+NFR-02,Must,UC-01,M05/M06/M08,"Database, hash_password, verify_password",src/db.py; src/service.py,T05 T06,Tested (pass)
+NFR-03,Must,UC-05,M03/M05/M07/M12,"Database.session, ReservationService.review",src/db.py; src/service.py,T12 T19 T28,Tested (pass)
+NFR-04,Must,"UC-02, UC-05, UC-07",M05/M07/M09/M12/M14,"Database schema/session, migration",src/db.py; src/service.py,T18 T27 T28,Tested (pass)
+NFR-05,Must,UC-01–07,M06/M07/M08–14,"CLI.main, FriendlyParser.error",src/cli.py,T21 T22 T23 T29 T30,Tested (pass)
+NFR-06,Must,"UC-06, UC-07",M01/M05/M13/M14,"ReservationService.cancel, list_reservations",src/service.py,T16,Tested (pass)
