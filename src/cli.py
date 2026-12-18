@@ -8,8 +8,12 @@ import sys
 from .db import Database
 from .service import ReservationService, RuleError
 
+class FriendlyParser(argparse.ArgumentParser):
+    def error(self,message):
+        self.exit(2, f'ERROR: {message}\n')
+
 def parser():
-    p=argparse.ArgumentParser(description='Campus Resource Reservation System')
+    p=FriendlyParser(description='Campus Resource Reservation System')
     p.add_argument('--db',default='campus.db',help='SQLite database path')
     p.add_argument('--user',help='Demo username; prompted password or CRRS_PASSWORD environment variable')
     sub=p.add_subparsers(dest='action',required=True)
