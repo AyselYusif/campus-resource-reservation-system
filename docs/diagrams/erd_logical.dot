@@ -1,0 +1,11 @@
+digraph ER {
+ graph [rankdir=TB,bgcolor="white",pad=.2,nodesep=.6,ranksep=.65];
+ node [shape=record,fontname="DejaVu Sans",fontsize=11,style=filled,fillcolor="#EEF6F6",color="#237A80"];
+ edge [fontname="DejaVu Sans",fontsize=9,color="#17354C",dir=both,arrowhead=crow,arrowtail=tee];
+ U[label="{users|PK id INTEGER\lUQ username TEXT\lrole TEXT CHECK\lsalt BLOB (16)\ldigest BLOB (32)\l}"];
+ R[label="{resources|PK id INTEGER\lUQ name TEXT NOCASE\lkind TEXT CHECK\l}"];
+ B[label="{reservations|PK id INTEGER\lFK resource_id INTEGER NOT NULL\lFK borrower_id INTEGER NOT NULL\lstart_utc TEXT\lend_utc TEXT\lstatus TEXT CHECK\ldecision_note TEXT NULL (1..200)\lCHECK start before end\l}"];
+ {rank=same;U;R;}
+ U -> B [label="borrower_id"];
+ R -> B [label="resource_id"];
+}

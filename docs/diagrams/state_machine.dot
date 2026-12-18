@@ -1,0 +1,15 @@
+digraph UML {
+ graph [rankdir=LR,bgcolor="white",pad=.2,nodesep=.55,ranksep=.52];
+ node [shape=box,style="rounded,filled",fillcolor="#EEF6F6",color="#237A80",fontname="DejaVu Sans",fontsize=11];
+ edge [color="#17354C",fontname="DejaVu Sans",fontsize=9];
+ begin [shape=circle,label="",width=.16,height=.16,fillcolor="#17354C",style=filled];
+ pending [label="PENDING"]; approved [label="APPROVED"];
+ rejected [label="REJECTED\n(terminal)",fillcolor="#FBEDE6",color="#D77B4D"];
+ cancelled [label="CANCELLED\n(terminal)",fillcolor="#FBEDE6",color="#D77B4D"];
+ begin -> pending [label="request [valid slot; free]"];
+ pending -> approved [label="approve [future; no conflict]"];
+ pending -> rejected [label="reject [future; 1-200 char reason]"];
+ pending -> cancelled [label="cancel [owner; future]"];
+ approved -> cancelled [label="cancel [owner; future]"];
+ {rank=same; approved;rejected;}
+}

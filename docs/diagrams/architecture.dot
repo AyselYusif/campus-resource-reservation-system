@@ -1,0 +1,14 @@
+digraph A {
+ graph [rankdir=TB,bgcolor="white",pad=.2,nodesep=.5,ranksep=.45];
+ node [shape=box,style="rounded,filled",fillcolor="#EEF6F6",color="#237A80",fontname="DejaVu Sans",fontsize=12,margin=".2,.12"];
+ edge [fontname="DejaVu Sans",fontsize=10,color="#17354C"];
+ act [label="Borrower / Coordinator\nLocal command-line user"];
+ cli [label="Presentation layer\nsrc/cli.py - CLI arguments, auth prompt, JSON / errors"];
+ svc [label="Application layer\nsrc/service.py - role, time, lifecycle and conflict rules"];
+ db [label="Data access layer\nsrc/db.py - connection, transaction, schema, password hashing"];
+ store [shape=cylinder,label="SQLite database\nusers | resources | reservations"];
+ act -> cli [label="commands"];
+ cli -> svc [label="authenticated Principal"];
+ svc -> db [label="parameterized SQL; transaction context"];
+ db -> store [label="persistent data"];
+}

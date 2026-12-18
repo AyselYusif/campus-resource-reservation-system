@@ -1,0 +1,15 @@
+digraph UML {
+ graph [rankdir=TB,bgcolor="white",pad=.2,nodesep=.28,ranksep=.6];
+ node [shape=record,fontname="DejaVu Sans",fontsize=10.2,style=filled,fillcolor="#EEF6F6",color="#237A80"];
+ edge [fontname="DejaVu Sans",fontsize=9,color="#17354C"];
+ CLI[label="{«boundary» cli module|+ parser()\l+ main(argv): int\l}"];
+ S[label="{«Service Layer» ReservationService|+ db: Database\l+ clock: Callable\l|+ authenticate(username,password): Principal\l+ add_resource(actor,name,kind): int\l+ available(actor,start,end): list\l+ request(actor,rid,start,end): int\l+ review(actor,bid,decision,reason=None): str\l+ cancel(actor,bid): str\l+ list_reservations(actor): list\l- _conflict(c,rid,start,end): bool\l- _booking(c,bid): Row\l}"];
+ D[label="{«Data Access Gateway» Database|+ path: Path\l|+ connect(): Connection\l+ initialize()\l+ session(write=False): context manager\l+ init_demo(): bool\l}"];
+ P[label="{Principal (immutable)|+ id: int\l+ username: str\l+ role: str\l}"];
+ E[label="{RuleError|«exception»\l}"];
+ CLI -> S [style=dashed,label="uses"];
+ S -> D [label="1"];
+ S -> P [style=dashed,label="creates / accepts"];
+ S -> E [style=dashed,label="raises"];
+ {rank=same; D;P;E;}
+}

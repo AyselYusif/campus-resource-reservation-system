@@ -1,0 +1,9 @@
+digraph ER {
+ graph [rankdir=TB,bgcolor="white",pad=.25,nodesep=.9,ranksep=.8];
+ node [shape=box,fontname="DejaVu Sans",fontsize=13,style=filled,fillcolor="#EEF6F6",color="#237A80"];
+ edge [fontname="DejaVu Sans",fontsize=10,color="#17354C",dir=both,arrowhead=crow,arrowtail=tee];
+ U[label="USER"]; R[label="RESOURCE"]; B[label="RESERVATION"];
+ {rank=same;U;R;}
+ U -> B [label="makes\n1 to 0..many"];
+ R -> B [label="assigned to\n1 to 0..many"];
+}

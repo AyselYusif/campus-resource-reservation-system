@@ -1,0 +1,11 @@
+digraph UML {
+ graph [rankdir=TB,bgcolor="white",pad=.25,nodesep=.75,ranksep=.8];
+ node [shape=record,fontname="DejaVu Sans",fontsize=12,style=filled,fillcolor="#EEF6F6",color="#237A80"];
+ edge [fontname="DejaVu Sans",fontsize=10,color="#17354C",dir=none];
+ user[label="{User|username\lrole: borrower or coordinator\l}"];
+ res[label="{Resource|name\lkind: room or equipment\l}"];
+ reservation[label="{Reservation|time interval\lstatus\ldecision note\l}"];
+ {rank=same;user;res;}
+ user -> reservation [label="requests",taillabel="1",headlabel="0..*",labeldistance=1.7];
+ res -> reservation [label="allocated to",taillabel="1",headlabel="0..*",labeldistance=1.7];
+}

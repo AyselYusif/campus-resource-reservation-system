@@ -1,0 +1,20 @@
+digraph UML {
+ graph [rankdir=LR, bgcolor="white", pad=.2,nodesep=.27,ranksep=.8,fontname="DejaVu Sans"];
+ node [fontname="DejaVu Sans",fontsize=11,color="#237A80",style="filled",fillcolor="#EEF6F6"];
+ edge [color="#526678",arrowhead=none];
+ b [shape=box,label="«actor»\nBorrower"];
+ c [shape=box,label="«actor»\nCoordinator"];
+ subgraph cluster_system {
+  label="Campus Resource Reservation System"; fontsize=14; color="#17354C"; style=rounded;
+  u1 [shape=ellipse,label="UC-01\nAuthenticate"];
+  u2 [shape=ellipse,label="UC-02\nRegister resource"];
+  u3 [shape=ellipse,label="UC-03\nSearch availability"];
+  u4 [shape=ellipse,label="UC-04\nRequest reservation"];
+  u5 [shape=ellipse,label="UC-05\nReview request"];
+  u6 [shape=ellipse,label="UC-06\nCancel reservation"];
+  u7 [shape=ellipse,label="UC-07\nList reservations"];
+  {rank=same;u1;u2;u3;u4;u5;u6;u7;}
+ }
+ b -> {u1 u3 u4 u6 u7};
+ c -> {u1 u2 u3 u5 u7};
+}
