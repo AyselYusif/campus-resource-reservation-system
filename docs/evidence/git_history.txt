@@ -1,0 +1,23 @@
+* 8a45d80 docs: complete task board, setup guide and actual CLI walkthrough
+* d7e249a docs: create UML, normalization, use cases and review reflection
+* d0fe637 test: execute 30-case regression suite, coverage and traceability
+*   99de1d1 merge: implement approved CR-01 prototype change
+|\  
+| * bafddce feat: enforce and persist rejection rationale with additive migration
+| * cc48023 docs: assess CR-01 rejection-reason change and impact
+|/  
+*   959277f merge: correct error format discovered during CLI check
+|\  
+| * 12e9cac fix: standardize parser validation errors to satisfy NFR-05
+|/  
+*   d58fcb7 merge: implement small reservation system core
+|\  
+| * 6a99959 feat: expose authenticated command-line booking operations
+| * 1d182b1 feat: implement reservation rules and serialized review transactions
+| * 1e0f790 feat: add normalized SQLite storage and demo authentication data
+|/  
+* 8beda4e docs: establish scope, elicited requirements and project board
+  feature/core-reservations
+  feature/rejection-reason
+  feature/validation-tests
+* main
